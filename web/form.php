@@ -12,10 +12,10 @@ if($mysqli === false){
     die("ERROR: Could not connect. " . $mysqli->connect_error);
 }
  
-// Attempt update query execution
-$sql = "UPDATE products SET category='machine' WHERE productID='p002'";
+// Attempt delete query execution
+$sql = "DELETE FROM products WHERE designation='printer'";
 if($mysqli->query($sql) === true){
-    echo "Records were updated successfully.";
+    echo "Records were deleted successfully.";
 } else{
     echo "ERROR: Could not able to execute $sql. " . $mysqli->error;
 }
