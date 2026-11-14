@@ -12,35 +12,15 @@ if($mysqli === false){
     die("ERROR: Could not connect. " . $mysqli->connect_error);
 }
  
-// Attempt select query execution
-$sql = "SELECT * FROM products";
-if($result = $mysqli->query($sql)){
-    if($result->num_rows > 0){
-        echo "<table>";
-            echo "<tr>";
-                echo "<th>productID</th>";
-                echo "<th>designation</th>";
-                echo "<th>category</th>";
-                echo "<th>price</th>";
-            echo "</tr>";
-        while($row = $result->fetch_array()){
-            echo "<tr>";
-                echo "<td>" . $row['productID'] . "</td>";
-                echo "<td>" . $row['designation'] . "</td>";
-                echo "<td>" . $row['category'] . "</td>";
-                echo "<td>" . $row['price'] . "</td>";
-            echo "</tr>";
-        }
-        echo "</table>";
-        // Free result set
-        $result->free();
-    } else{
-        echo "No records matching your query were found.";
-    }
+// Attempt update query execution
+$sql = "UPDATE products SET category='machine' WHERE productID='p002'";
+if($mysqli->query($sql) === true){
+    echo "Records were updated successfully.";
 } else{
     echo "ERROR: Could not able to execute $sql. " . $mysqli->error;
 }
  
 // Close connection
 $mysqli->close();
+
 ?>
