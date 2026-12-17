@@ -8,8 +8,7 @@ if(isset($_SESSION["loggedin"]) && $_SESSION["loggedin"] === true){
     exit;
 }
  
-// Include config file
-require_once "config.php";
+include("config.php");
  
 // Define variables and initialize with empty values
 $username = $password = "";
@@ -54,7 +53,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                     // Bind result variables
                     $stmt->bind_result($id, $username, $hashed_password);
                     if($stmt->fetch()){
-                        if(password_verify($password, $hashed_password)){
+                        if(is_string($hashed_password) && password_verify($password, $hashed_password)){
                             // Password is correct, so start a new session
                             session_start();
                             
